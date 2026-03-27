@@ -1,0 +1,29 @@
+{
+    "collections": {
+      "AuthUser": {
+        "fields": {
+          "email": "String (required, unique)",
+          "first_name": "String (required)",
+          "last_name": "String (required)",
+          "password": "String (required, encrypted)",
+          "phone_number": "String (required)",
+          "is_active": "Boolean (default: true)",
+          "created_at": "Date",
+          "updated_at": "Date"
+        }
+      },
+      "Teacher": {
+        "fields": {
+          "user_id": "ObjectId (ref: AuthUser, required, unique)",
+          "university_name": "String (required)",
+          "gender": "String (enum: Male, Female, Other, required)",
+          "year_joined": "String (required)",
+          "subject_specialization": "String (required)",
+          "experience_years": "Number (required)",
+          "profile_picture": "String (URL)",
+          "created_at": "Date",
+          "updated_at": "Date"
+        }
+      }
+    }
+}
