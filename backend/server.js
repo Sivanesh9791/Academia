@@ -35,6 +35,19 @@ const authLimiter = rateLimit({
   message: 'Too many requests from this IP, please try again after 15 minutes'
 });
 
+app.get('/', (req, res) => {
+  res.json({ 
+    message: '🎓 Academia API is running!',
+    version: '1.0.0',
+    status: 'healthy',
+    endpoints: {
+      auth: '/api/auth/register | /api/auth/login | /api/auth/me',
+      users: '/api/users',
+      teachers: '/api/teachers'
+    }
+  });
+});
+
 // Route files
 const authRoutes = require('./routes/authRoutes');
 const teacherRoutes = require('./routes/teacherRoutes');
